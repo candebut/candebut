@@ -18,8 +18,12 @@ export type Project = {
   id: string;
   title: string;
   year?: string;
-  /** Tipo de proyecto, rol y estado. */
+  /** Sinopsis en una frase. */
+  logline?: Text;
+  /** Tipo de proyecto, estado y productora (y el rol, si no va aparte). */
   credit: Text;
+  /** Rol, en su propia línea. */
+  role?: Text;
   /** Premios y selecciones. */
   path?: Text[];
   links?: { label: Text; href: string }[];
@@ -32,9 +36,20 @@ export const featured: Project[] = [
   {
     id: 'visceral',
     title: 'Visceral',
-    credit: { es: 'Serie de ficción. Creadora, guionista y directora. En postproducción.', en: 'Scripted series. Creator, writer and director. In post-production.' },
+    logline: {
+      es: 'Un grupo de amigos atraviesa una crisis cuando uno de ellos es acusado en redes por abuso sexual.',
+      en: 'A group of friends is thrown into crisis when one of them is accused of sexual abuse on social media.',
+    },
+    credit: {
+      es: 'Serie de ficción argentina. 10x15\'. En etapa de postproducción. Magma Cine.',
+      en: 'Argentine scripted series. 10x15\'. In post-production. Magma Cine.',
+    },
+    role: { es: 'Creadora, guionista y directora.', en: 'Creator, writer and director.' },
     path: [
-      { es: 'Ganadora del concurso de Series Cortas del INCAA 2025 e Ibermedia 2025', en: 'Winner of the INCAA Short Series competition 2025 and Ibermedia 2025' },
+      {
+        es: 'Ganadora del concurso de Series Cortas del INCAA 2025 e Ibermedia Desarrollo 2025',
+        en: 'Winner of the INCAA Short Series competition 2025 and Ibermedia Development 2025',
+      },
     ],
     media: { kind: 'img', src: '/img/visceral.webp', ratio: '16 / 9' },
     alt: { es: 'Afiche de Visceral: seis jóvenes acostados miran a cámara', en: 'Visceral poster: six young people lying down look at the camera' },
@@ -58,11 +73,24 @@ export const featured: Project[] = [
   {
     id: 'los-rotos',
     title: 'Los Rotos',
-    credit: { es: 'Serie. Creadora, guionista y directora. En preproducción.', en: 'Series. Creator, writer and director. In pre-production.' },
+    logline: {
+      es: 'La inesperada muerte de un adolescente querido por todos obliga a su entorno a reconstruir los últimos meses de su vida, revelando el malestar de una generación que los adultos no consiguen comprender.',
+      en: 'The unexpected death of a teenager loved by everyone forces those around him to piece together the last months of his life, revealing the unease of a generation that adults fail to understand.',
+    },
+    credit: {
+      es: 'Película argentina. En etapa de preproducción. Magma Cine.',
+      en: 'Argentine film. In pre-production. Magma Cine.',
+    },
+    role: { es: 'Creadora, guionista y directora.', en: 'Creator, writer and director.' },
     path: [
-      { es: 'Ganador del concurso de Series del INCAA 2026', en: 'Winner of the INCAA Series competition 2026' },
-      { es: 'Selección Conecta Fiction 2026', en: 'Conecta Fiction 2026 selection' },
-      { es: 'Ganador de Impulso BA 2026', en: 'Winner of Impulso BA 2026' },
+      {
+        es: 'Ganadora del concurso de Series del INCAA 2026 e Impulso BA 2026',
+        en: 'Winner of the INCAA Series competition 2026 and Impulso BA 2026',
+      },
+      {
+        es: 'Seleccionada en Conecta Fiction 2026',
+        en: 'Selected for Conecta Fiction 2026',
+      },
     ],
     media: { kind: 'img', src: '/img/los-rotos.webp', ratio: '16 / 9' },
     alt: { es: 'Afiche de Los Rotos: una cara armada con recortes de fotos distintas', en: 'Los Rotos poster: a face pieced together from different photo cut-outs' },
@@ -70,9 +98,20 @@ export const featured: Project[] = [
   {
     id: 'el-mundo-nuevo',
     title: 'El mundo nuevo',
-    credit: { es: 'Largometraje. Creadora y guionista. En desarrollo.', en: 'Feature film. Creator and writer. In development.' },
+    logline: {
+      es: 'En una sociedad atravesada por la precariedad y la incertidumbre, un grupo de jóvenes encuentra en las promesas de éxito económico, la manosfera y las comunidades digitales una respuesta a sus frustraciones, sin advertir cómo estas los radicalizan.',
+      en: 'In a society marked by precarity and uncertainty, a group of young people find an answer to their frustrations in promises of financial success, the manosphere and online communities, without noticing how these are radicalising them.',
+    },
+    credit: {
+      es: 'Largometraje de ficción español. Drama coral y thriller social. En etapa de desarrollo.',
+      en: 'Spanish fiction feature. Ensemble drama and social thriller. In development.',
+    },
+    role: { es: 'Creadora y guionista.', en: 'Creator and writer.' },
     path: [
-      { es: 'Seleccionado en el laboratorio Ibicine del Festival Internacional de Cine de Ibiza', en: 'Selected for the Ibicine lab at the Ibiza International Film Festival' },
+      {
+        es: 'Seleccionado en Ibicine, Festival Internacional de Cine de Ibiza',
+        en: 'Selected for Ibicine, Ibiza International Film Festival',
+      },
     ],
     media: { kind: 'img', src: '/img/el-mundo-nuevo.webp', ratio: '16 / 9' },
     alt: { es: 'Afiche de El mundo nuevo: una generación rota, un discurso que promete arreglarla', en: 'El mundo nuevo poster: a broken generation, a speech that promises to fix it' },

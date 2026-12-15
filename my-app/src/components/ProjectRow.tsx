@@ -27,7 +27,9 @@ export default function ProjectRow({
           {p.title}
           {p.year && <small> {p.year}</small>}
         </h3>
+        {p.logline && <p className='logline'>{p.logline[lang]}</p>}
         <p className='credit'>{p.credit[lang]}</p>
+        {p.role && <p className='credit credit-role'>{p.role[lang]}</p>}
         {(p.path || p.links) && (
           <div className='project-more'>
             {p.path && (

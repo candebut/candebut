@@ -164,8 +164,11 @@ h2 { font-size: clamp(2.5rem, 5.4vw, 5.4rem); margin-bottom: clamp(32px, 4.5vw, 
 .project-media img, .project-media video { width: 100%; height: 100%; object-fit: cover; }
 .project h3 { font-size: clamp(2rem, 3vw, 3rem); }
 .project h3 small { font: 400 1rem var(--font-text), serif; letter-spacing: 0; margin-left: 0.4em; color: var(--dim); }
-.credit { margin-top: 10px; color: var(--dim); max-width: 46ch; }
-.project-more { margin-top: 26px; }
+.logline { margin-top: 12px; max-width: 52ch; }
+.credit { margin-top: 10px; color: var(--dim); max-width: 54ch; font-size: 0.9rem; }
+.logline + .credit { margin-top: 14px; }
+.credit-role { margin-top: 0; }
+.project-more { margin-top: 26px; font-size: 0.9rem; }
 .project-more li { padding: 2px 0; }
 .actions { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 18px; }
 
@@ -181,7 +184,7 @@ h2 { font-size: clamp(2.5rem, 5.4vw, 5.4rem); margin-bottom: clamp(32px, 4.5vw, 
   column-gap: var(--gap);
   margin-top: 32px;
 }
-.project-wide :is(h3, .credit) { grid-column: 1; }
+.project-wide :is(h3, .logline, .credit) { grid-column: 1; }
 .project-wide .project-more { grid-column: 2; grid-row: 1 / span 4; margin-top: 4px; }
 .project-wide .project-more:not(:has(ul)) { grid-column: 1; grid-row: auto; margin-top: 8px; }
 .project-text { min-width: 0; }
