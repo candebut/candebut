@@ -29,8 +29,9 @@ function Es() {
         Es creadora, guionista y directora de <b>VISCERAL</b>, serie actualmente en
         postproducción y ganadora de Ibermedia 2025, y de <b>LOS ROTOS</b>, película en
         etapa de preproducción, seleccionada en CONECTA 2026. Ambos proyectos fueron
-        ganadores del Concurso de Series del Instituto Nacional de Cine y Artes
-        Audiovisuales de Argentina (INCAA) en 2025 y 2026, respectivamente.
+        premiados por el Instituto Nacional de Cine y Artes Audiovisuales de Argentina
+        (INCAA): <b>VISCERAL</b> en el concurso de Series Cortas 2025 y <b>LOS ROTOS</b> en el
+        concurso Microficción 2026.
       </p>
       <p>
         También integra la mesa de guionistas de <b>POBRES CORAZONES</b>, serie
@@ -66,9 +67,9 @@ function En() {
       <p>
         Creator, writer and director of <b>VISCERAL</b>, a series currently in post-production
         and winner of Ibermedia 2025, and of <b>LOS ROTOS</b>, a film in pre-production
-        selected for CONECTA 2026. Both projects won the Series Competition of Argentina&rsquo;s
-        National Institute of Cinema and Audiovisual Arts (INCAA), in 2025 and 2026
-        respectively.
+        selected for CONECTA 2026. Both projects won awards from Argentina&rsquo;s
+        National Institute of Cinema and Audiovisual Arts (INCAA): <b>VISCERAL</b> in the Short
+        Series competition 2025 and <b>LOS ROTOS</b> in the Microfiction competition 2026.
       </p>
       <p>
         Candela is also part of the writers&rsquo; room of <b>POBRES CORAZONES</b>, a series

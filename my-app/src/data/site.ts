@@ -84,8 +84,8 @@ export const featured: Project[] = [
     role: { es: 'Creadora, guionista y directora.', en: 'Creator, writer and director.' },
     path: [
       {
-        es: 'Ganadora del concurso de Series del INCAA 2026 e Impulso BA 2026',
-        en: 'Winner of the INCAA Series competition 2026 and Impulso BA 2026',
+        es: 'Ganadora del concurso Microficción del INCAA 2026 e Impulso BA 2026',
+        en: 'Winner of the INCAA Microfiction competition 2026 and Impulso BA 2026',
       },
       {
         es: 'Seleccionada en Conecta Fiction 2026',
