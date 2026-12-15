@@ -1,0 +1,33 @@
+[build]
+  base = "my-app"
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Fotos y videos: el navegador los guarda un día y los renueva en segundo plano.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+[[headers]]
+  for = "/clips/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# Activar SOLO cuando candebut.com ya funcione con HTTPS: lleva el dominio viejo al nuevo.
+# [[redirects]]
+#   from = "https://candelabuttigliero.com/*"
+#   to = "https://candebut.com/:splat"
+#   status = 301
+#   force = true
+# [[redirects]]
+#   from = "https://www.candelabuttigliero.com/*"
+#   to = "https://candebut.com/:splat"
+#   status = 301
+#   force = true
