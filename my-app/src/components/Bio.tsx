@@ -27,7 +27,7 @@ function Es() {
       </p>
       <p>
         Es creadora, guionista y directora de <b>VISCERAL</b>, serie actualmente en
-        postproducción y ganadora de Ibermedia 2025, y de <b>LOS ROTOS</b>, serie en
+        postproducción y ganadora de Ibermedia 2025, y de <b>LOS ROTOS</b>, película en
         etapa de preproducción, seleccionada en CONECTA 2026. Ambos proyectos fueron
         ganadores del Concurso de Series del Instituto Nacional de Cine y Artes
         Audiovisuales de Argentina (INCAA) en 2025 y 2026, respectivamente.
@@ -65,7 +65,7 @@ function En() {
       </p>
       <p>
         Creator, writer and director of <b>VISCERAL</b>, a series currently in post-production
-        and winner of Ibermedia 2025, and of <b>LOS ROTOS</b>, a series in pre-production
+        and winner of Ibermedia 2025, and of <b>LOS ROTOS</b>, a film in pre-production
         selected for CONECTA 2026. Both projects won the Series Competition of Argentina&rsquo;s
         National Institute of Cinema and Audiovisual Arts (INCAA), in 2025 and 2026
         respectively.
