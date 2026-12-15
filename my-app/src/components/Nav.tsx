@@ -1,9 +1,8 @@
 'use client';
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { CLIPS_EVENT } from './Clip';
 
-export default function Nav({ page }: { page: 'home' | 'fotos' }) {
+export default function Nav() {
   const [paused, setPaused] = useState(false);
   /** Solo en celular: el menú se guarda detrás del "+". */
   const [open, setOpen] = useState(false);
@@ -43,24 +42,16 @@ export default function Nav({ page }: { page: 'home' | 'fotos' }) {
       />
       <div id='menu' className='nav-menu'>
         <nav aria-label='Principal'>
-          <Link href='/' onClick={close} aria-current={page === 'home' ? 'page' : undefined}>
+          <a href='#proyectos' onClick={close}>
             Proyectos
-          </Link>
-          <Link href='/fotos' onClick={close} aria-current={page === 'fotos' ? 'page' : undefined}>
-            Fotos
-          </Link>
-          <Link href='/#sobre-mi' onClick={close}>
-            Sobre mí
-          </Link>
-          <Link href='/#contacto' onClick={close}>
-            Contacto
-          </Link>
+          </a>
+          <a href='#sobre-mi' onClick={close}>
+            Sobre mí y contacto
+          </a>
         </nav>
-        {page === 'home' && (
-          <button type='button' className='nav-clips' onClick={() => apply(!paused)}>
-            {paused ? 'Reproducir clips' : 'Pausar clips'}
-          </button>
-        )}
+        <button type='button' className='nav-clips' onClick={() => apply(!paused)}>
+          {paused ? 'Reproducir clips' : 'Pausar clips'}
+        </button>
       </div>
     </header>
   );

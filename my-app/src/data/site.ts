@@ -43,6 +43,10 @@ export const featured: Project[] = [
     title: 'El chófer',
     year: '2023',
     credit: 'Cortometraje. Guionista y codirectora. Estrenado.',
+    path: [
+      'Estrenado en el Festival Internacional de Cine de San Sebastián 2023',
+      'Participación en BCN Film Festival 2024',
+    ],
     links: [{ label: 'Ver en Filmin', href: 'https://www.filmin.es/corto/el-chofer' }],
     video: '/video/chofer.mp4',
     media: { kind: 'clip', src: 'chofer', ratio: '1920 / 812' },
@@ -194,15 +198,6 @@ export const press = [
     title: 'Writing, filmmaking and coding with Candela Buttigliero',
     href: 'https://open.spotify.com/episode/1hGRgjRUsMk5jzfyQPOvIa',
   },
-];
-
-export const photos = [
-  { src: '/img/rodaje-infinito-1.webp', w: 1600, h: 1068, film: 'Infinito', alt: 'La actriz a contraluz rosa, vista también en el monitor de cámara' },
-  { src: '/img/rodaje-chofer-1.webp', w: 1600, h: 1040, film: 'El chófer', alt: 'Conversación en un descanso del rodaje' },
-  { src: '/img/rodaje-infinito-2.webp', w: 1600, h: 1068, film: 'Infinito', alt: 'El equipo prepara un plano en el pasillo del hospital' },
-  { src: '/img/rodaje-chofer-2.webp', w: 1600, h: 1057, film: 'El chófer', alt: 'El equipo rodea el coche durante un rodaje nocturno' },
-  { src: '/img/rodaje-infinito-3.webp', w: 1600, h: 1069, film: 'Infinito', alt: 'La actriz tendida en el suelo del hospital abandonado' },
-  { src: '/img/rodaje-chofer-3.webp', w: 990, h: 660, film: 'El chófer', alt: 'Candela Buttigliero, Roberto Álamo y Kike Maíllo' },
 ];
 
 export const social = [

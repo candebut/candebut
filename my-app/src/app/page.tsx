@@ -8,11 +8,11 @@ import { books, development, featured, others, press, shorts } from '@/data/site
 export default function Home() {
   return (
     <>
-      <Nav page='home' />
+      <Nav />
       <main>
         <Collage />
 
-        <section aria-labelledby='t-destacados'>
+        <section id='proyectos' aria-labelledby='t-destacados'>
           <h2 id='t-destacados'>Proyectos destacados</h2>
           {featured.slice(0, 2).map((p) => (
             <ProjectRow key={p.id} project={p} layout='wide' />
@@ -66,8 +66,22 @@ export default function Home() {
           </div>
         </section>
 
+        <section id='prensa' aria-labelledby='t-prensa'>
+          <h2 id='t-prensa'>Prensa</h2>
+          <ul className='press'>
+            {press.map((p) => (
+              <li key={p.href}>
+                <a href={p.href} target='_blank' rel='noreferrer'>
+                  <span>{p.outlet}</span>
+                  <b>{p.title}</b>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section id='sobre-mi' aria-labelledby='t-sobre'>
-          <h2 id='t-sobre'>Sobre mí</h2>
+          <h2 id='t-sobre'>Sobre mí y contacto</h2>
           <div className='about'>
             <img
               src='/img/candela.webp'
@@ -109,23 +123,9 @@ export default function Home() {
               </p>
             </div>
           </div>
-        </section>
-
-        <section id='prensa' aria-labelledby='t-prensa'>
-          <h2 id='t-prensa'>Prensa</h2>
-          <ul className='press'>
-            {press.map((p) => (
-              <li key={p.href}>
-                <a href={p.href} target='_blank' rel='noreferrer'>
-                  <span>{p.outlet}</span>
-                  <b>{p.title}</b>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <Contact />
         </section>
       </main>
-      <Contact />
     </>
   );
 }

@@ -8,7 +8,7 @@ import VimeoClip from './VimeoClip';
 const all = [...featured, ...shorts, ...others];
 
 /**
- * En orden de relevancia.
+ * En orden de relevancia. Cada pieza lleva a su proyecto, más abajo en la página.
  * `marco` es el marco de película: se generan con scripts/marcos.mjs.
  * La ubicación, el tamaño y la inclinación están en .tile-* (globals.css).
  */
@@ -30,7 +30,7 @@ const tiles: {
     vimeo: { id: '847791844', from: 418, to: 425.7, poster: '/img/cuerpo-sm.webp' },
   },
   { marco: 'mirada', id: 'tu-mirada', clip: 'mirada' },
-  { marco: 'rodaje-infinito', id: 'infinito', img: '/img/rodaje-infinito-1-sm.webp' },
+  { marco: 'infinito-puerta', id: 'infinito', clip: 'infinito-puerta' },
   { marco: 'rodaje-chofer', id: 'el-chofer', img: '/img/rodaje-chofer-1-sm.webp' },
 ];
 
@@ -61,10 +61,6 @@ export default function Collage() {
               {tile.img && <img src={tile.img} alt='' fetchPriority={i === 0 ? 'high' : 'auto'} />}
             </span>
             <img className='film' src={`/film/${tile.marco}.webp`} alt='' />
-            <span className='overlay' style={{ inset: m.inset }}>
-              <b>{p.title}</b>
-              <span>{p.credit}</span>
-            </span>
           </a>
         );
       })}
