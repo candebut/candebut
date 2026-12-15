@@ -3,7 +3,7 @@ import Collage from '@/components/Collage';
 import Contact from '@/components/Contact';
 import Nav from '@/components/Nav';
 import ProjectRow from '@/components/ProjectRow';
-import { books, development, featured, others, press, shorts } from '@/data/site';
+import { featured, others, press, shorts } from '@/data/site';
 
 export default function Home() {
   return (
@@ -38,31 +38,51 @@ export default function Home() {
           ))}
         </section>
 
-        <section aria-labelledby='t-desarrollo'>
-          <h2 id='t-desarrollo'>En desarrollo</h2>
-          <div className='project-pair'>
-            {development.map((p) => (
-              <ProjectRow key={p.id} project={p} layout='plain' />
-            ))}
-          </div>
-        </section>
-
-        <section id='libros' aria-labelledby='t-libros'>
-          <h2 id='t-libros'>Libros</h2>
-          <div className='books'>
-            {books.map((b) => (
-              <a key={b.title} href={b.href} target='_blank' rel='noreferrer'>
-                <img
-                  src={b.src}
-                  width={b.w}
-                  height={b.h}
-                  alt={`Portada de ${b.title}`}
-                  loading='lazy'
-                />
-                <h3>{b.title}</h3>
-                <p className='credit'>{b.note}</p>
-              </a>
-            ))}
+        <section id='sobre-mi' aria-labelledby='t-sobre'>
+          <h2 id='t-sobre'>Sobre mí</h2>
+          <div className='about'>
+            <img
+              src='/img/candela.webp'
+              width={1284}
+              height={975}
+              alt='Retrato de Candela Buttigliero'
+              loading='lazy'
+            />
+            <div className='about-bio'>
+              <h3>Candela Buttigliero</h3>
+              <p className='about-role'>Autora, guionista y directora</p>
+              <p>
+                Guionista y autora emergente con una voz propia y una mirada fresca sobre los
+                vínculos humanos y las identidades contemporáneas. En 2022 fue ganadora del
+                concurso <b>Creative Equity de Netflix</b>, que le otorgó una beca completa
+                para estudiar el Máster de Guion en la Escola Superior de Cinema i
+                Audiovisuals de Catalunya (ESCAC). Un año más tarde publicó su primer libro,{' '}
+                <i>Caerse es partir con el cuerpo</i>, y ganó el concurso{' '}
+                <b>Audi Future Stories</b> con <i>El Chofer</i>, cortometraje que codirigió
+                junto a Kike Maíllo, estrenado en el Festival Internacional de Cine de San
+                Sebastián y presentado en el BCN Film Festival.
+              </p>
+              <p>
+                Actualmente colabora con múltiples productoras, como Arena Collective,
+                Movimiento Audiovisual, Magma Cine e Indómita TV, y sus proyectos han recibido
+                reconocimientos en mercados y festivales internacionales como Ventana Sur,
+                Seriesland, el Festival de Cine de Ibiza y Latam Series.
+              </p>
+              <p>
+                Es creadora, guionista y directora de <b>VISCERAL</b>, serie actualmente en
+                postproducción y ganadora de Ibermedia 2025, y de <b>LOS ROTOS</b>, serie en
+                etapa de preproducción, seleccionada en CONECTA 2026. Ambos proyectos fueron
+                ganadores del Concurso de Series del Instituto Nacional de Cine y Artes
+                Audiovisuales de Argentina (INCAA) en 2025 y 2026, respectivamente.
+              </p>
+              <p>
+                También integra la mesa de guionistas de <b>POBRES CORAZONES</b>, serie
+                adquirida por Warner, y es coguionista de <b>DEEP FAKE</b> y <b>LAPSUS</b>,
+                proyectos seleccionados en Iberseries Pitch que cuentan con financiación
+                confirmada de Brasil y Argentina, con previsión de rodaje en 2027 en Río de
+                Janeiro y Buenos Aires.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -79,53 +99,8 @@ export default function Home() {
             ))}
           </ul>
         </section>
-
-        <section id='sobre-mi' aria-labelledby='t-sobre'>
-          <h2 id='t-sobre'>Sobre mí y contacto</h2>
-          <div className='about'>
-            <img
-              src='/img/candela.webp'
-              width={1284}
-              height={975}
-              alt='Retrato de Candela Buttigliero'
-              loading='lazy'
-            />
-            <div className='about-bio'>
-              <p className='logline'>
-                Nací en Rosario, Argentina, en 1993. Estudié Ciencias de la Comunicación en
-                la UBA y cualquier carrera que me permitiera posponer el hecho de que lo que
-                amaba era escribir.
-              </p>
-              <p>
-                Me formé en guion con Jorge Maestro, Pablo Culell y Ramiro San Honorio,
-                empecé a escribir cortometrajes y trabajé como fotógrafa. En 2021 me mudé a
-                Barcelona. Un año después gané la beca Creative Equity de Netflix, con la que
-                hice el Máster de Guion en la ESCAC.
-              </p>
-              <p>
-                En 2023 gané Audi Future Stories con <i>El chófer</i>, que escribí, dirigí
-                junto a Kike Maíllo y estrené en el Festival de San Sebastián. También creé{' '}
-                <i>Visceral</i>, ganadora del concurso de Series Cortas del INCAA 2024 e
-                Ibermedia 2025.
-              </p>
-            </div>
-            <div className='about-work'>
-              <h3>También leo guiones de otros</h3>
-              <p>
-                Hago script doctoring, informes de lectura, biblias y pitch decks para
-                productoras de España y Latinoamérica. Trabajé con Onza, Magma Cine, Indómita
-                TV y Arena Collective, y con operadoras como Warner, TNT y HBO Max.
-              </p>
-              <p>
-                Fundé Diversidad en el Cine, una consultora que acompaña a guionistas y
-                productoras a trabajar la representación desde la escritura, y soy analista
-                voluntaria del Observatorio de la Diversidad en el Audiovisual (ODA).
-              </p>
-            </div>
-          </div>
-          <Contact />
-        </section>
       </main>
+      <Contact />
     </>
   );
 }

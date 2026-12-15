@@ -152,7 +152,6 @@ h2 { font-size: clamp(1.75rem, 4.2vw, 4.2rem); margin-bottom: clamp(32px, 4.5vw,
 .project h3 { font-size: clamp(1.5rem, 2.4vw, 2.4rem); }
 .project h3 small { font-size: 0.5em; font-weight: 400; letter-spacing: 0; color: var(--dim); }
 .credit { margin-top: 10px; color: var(--dim); max-width: 46ch; }
-.logline { font-size: clamp(1.25rem, 1.75vw, 1.7rem); line-height: 1.32; letter-spacing: -0.01em; max-width: 34em; }
 .project-more { margin-top: 26px; }
 .project-more li { padding: 2px 0; }
 .actions { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 18px; }
@@ -178,20 +177,15 @@ h2 { font-size: clamp(1.75rem, 4.2vw, 4.2rem); margin-bottom: clamp(32px, 4.5vw,
 .project-plain .project-media { margin-bottom: 24px; }
 .project-pair .project + .project { margin-top: 0; }
 
-/* Libros */
-.books { display: flex; flex-wrap: wrap; gap: var(--gap) clamp(32px, 7vw, 120px); align-items: flex-end; }
-.books a { width: clamp(220px, 25vw, 360px); }
-.books img { width: 100%; }
-.books h3 { font-size: 1.2rem; margin-top: 20px; }
-.books a:hover h3 { color: var(--red); }
 
 /* Sobre mí */
 .about { display: grid; grid-template-columns: 5fr 7fr; gap: var(--gap); align-items: start; }
-.about img { width: 100%; grid-row: span 2; }
+.about img { width: 100%; }
 .about p + p { margin-top: 1.1em; }
-.about p:not(.logline) { max-width: 60ch; }
-.about-work { grid-column: 2; }
-.about-work h3 { font-size: 1.35rem; margin-bottom: 16px; }
+.about p { max-width: 64ch; }
+.about h3 { font-size: 1.35rem; }
+.about .about-role { margin-bottom: 1.4em; color: var(--dim); }
+.about b { font-weight: 700; }
 
 /* Prensa */
 .press a {
@@ -206,7 +200,7 @@ h2 { font-size: clamp(1.75rem, 4.2vw, 4.2rem); margin-bottom: clamp(32px, 4.5vw,
 .press a:hover b { color: var(--red); }
 
 /* Contacto */
-.contact { padding: clamp(72px, 9vw, 130px) 0 36px; scroll-margin-top: 0; }
+.contact { padding: clamp(72px, 9vw, 130px) var(--edge) 36px; }
 .contact-mail { display: block; font-size: clamp(1.9rem, 5.5vw, 6rem); line-height: 1; letter-spacing: -0.03em; transition: color 0.2s; }
 .contact-mail:hover { color: var(--red); }
 .contact div { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 40px; }
@@ -261,10 +255,6 @@ h2 { font-size: clamp(1.75rem, 4.2vw, 4.2rem); margin-bottom: clamp(32px, 4.5vw,
   .project-left .project-media, .project-right .project-media { margin-inline: calc(var(--edge) * -1); }
   .project-wide .project-text { margin-top: 20px; }
   .project-wide .project-more { grid-area: auto; margin-top: 26px; }
-  .about img { grid-row: auto; }
-  .about-work { grid-column: 1; }
-  .books a { width: calc(50% - 16px); min-width: 0; }
-  .books { gap: 32px; }
   .press a { grid-template-columns: 1fr; padding: 14px 0; }
 }
 

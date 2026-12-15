@@ -5,7 +5,6 @@
 export const SITE_URL =
   (process.env.NETLIFY && process.env.URL) || 'https://candebut.com';
 export const EMAIL = 'candelabuttigliero@gmail.com';
-export const CV = '/Candela Buttigliero - CV.pdf';
 
 export type Media =
   | { kind: 'clip'; src: string; ratio: string }
@@ -42,7 +41,7 @@ export const featured: Project[] = [
     id: 'el-chofer',
     title: 'El chófer',
     year: '2023',
-    credit: 'Cortometraje. Guionista y codirectora. Estrenado.',
+    credit: 'Cortometraje. Guionista y directora.',
     path: [
       'Estrenado en el Festival Internacional de Cine de San Sebastián 2023',
       'Participación en BCN Film Festival 2024',
@@ -68,21 +67,11 @@ export const featured: Project[] = [
     id: 'el-mundo-nuevo',
     title: 'El mundo nuevo',
     credit: 'Largometraje. Creadora y guionista. En desarrollo.',
+    path: [
+      'Seleccionado en el laboratorio Ibicine del Festival Internacional de Cine de Ibiza',
+    ],
     media: { kind: 'img', src: '/img/el-mundo-nuevo.webp', ratio: '16 / 9' },
     alt: 'Afiche de El mundo nuevo: una generación rota, un discurso que promete arreglarla',
-  },
-];
-
-export const development: Project[] = [
-  {
-    id: 'pobres-corazones',
-    title: 'Pobres corazones',
-    credit: 'Serie de ficción. Guionista. En desarrollo.',
-  },
-  {
-    id: 'lapsus',
-    title: 'Lapsus',
-    credit: 'Largometraje. Guionista. En coproducción entre Brasil y Argentina.',
   },
 ];
 
@@ -91,8 +80,7 @@ export const shorts: Project[] = [
     id: 'infinito',
     title: 'Infinito',
     year: '2023',
-    credit: 'Cortometraje. Guionista. Estrenado.',
-    video: '/video/infinito.mp4',
+    credit: 'Cortometraje. Guionista.',
     media: { kind: 'clip', src: 'infinito', ratio: '3840 / 2060' },
     alt: 'Una mujer sola en el pasillo inundado de un hospital abandonado',
   },
@@ -100,16 +88,14 @@ export const shorts: Project[] = [
     id: 'al-desnudo',
     title: 'Al desnudo',
     year: '2023',
-    credit: 'Cortometraje. Guionista. Estrenado.',
-    video: '/video/desnudo.mp4',
+    credit: 'Cortometraje. Guionista.',
     media: { kind: 'clip', src: 'desnudo', ratio: '3840 / 1620' },
     alt: 'Una mujer fuma frente a una cortina roja',
   },
   {
     id: 'la-obra-de-las-mascaras',
     title: 'La obra de las máscaras',
-    credit: 'Cortometraje. Guionista. Estrenado.',
-    video: '/video/mascaras.mp4',
+    credit: 'Cortometraje. Guionista.',
     media: { kind: 'clip', src: 'mascaras', ratio: '3840 / 1620' },
     alt: 'Un actor maquillado de mimo mira a cámara',
   },
@@ -119,9 +105,9 @@ export const others: Project[] = [
   {
     id: 'el-cuerpo-sabe',
     title: 'El cuerpo sabe',
-    credit: 'Corto documental. Creadora y directora. Estrenado.',
+    credit: 'Corto documental. Creadora y directora.',
     links: [
-      { label: 'Ver en YouTube', href: 'https://www.youtube.com/watch?v=VZLZy2ajQGA' },
+      { label: 'Ver en Vimeo', href: 'https://vimeo.com/847791844' },
     ],
     media: { kind: 'clip', src: 'cuerpo', ratio: '3300 / 1560' },
     alt: 'Primer plano de una cara a medio maquillar',
@@ -129,31 +115,12 @@ export const others: Project[] = [
   {
     id: 'tu-mirada',
     title: 'Tu mirada',
-    credit: 'Videoclip para Eterna Inocencia. Creadora y guionista. Estrenado.',
+    credit: 'Videoclip para Eterna Inocencia. Creadora y guionista.',
     links: [
       { label: 'Ver en YouTube', href: 'https://www.youtube.com/watch?v=b7urKz7m0Uk' },
     ],
     media: { kind: 'clip', src: 'mirada', ratio: '4 / 3' },
     alt: 'Un grupo de chicos se pasa latas de aerosol frente a una pared',
-  },
-];
-
-export const books = [
-  {
-    title: 'Caerse es partir con el cuerpo',
-    note: 'Relatos. Alción Editora.',
-    href: 'https://alcioneditora.com.ar/productos/caerse-es-partir-con-el-cuerpo/',
-    src: '/img/libro-caerse.webp',
-    w: 640,
-    h: 1025,
-  },
-  {
-    title: 'La casa y el cementerio',
-    note: 'Álbum ilustrado. Apuleyo Ediciones.',
-    href: 'https://apuleyoediciones.com/producto/la-casa-y-el-cementerio/',
-    src: '/img/libro-casa.webp',
-    w: 700,
-    h: 975,
   },
 ];
 
@@ -202,6 +169,5 @@ export const press = [
 
 export const social = [
   { label: 'Instagram', href: 'https://instagram.com/candebut' },
-  { label: 'Vimeo', href: 'https://vimeo.com/candebut' },
   { label: 'IMDb', href: 'https://www.imdb.com/name/nm15293418/' },
 ];

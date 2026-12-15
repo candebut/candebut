@@ -46,7 +46,7 @@ export default function Nav() {
             Proyectos
           </a>
           <a href='#sobre-mi' onClick={close}>
-            Sobre mí y contacto
+            Sobre mí
           </a>
         </nav>
         <button type='button' className='nav-clips' onClick={() => apply(!paused)}>

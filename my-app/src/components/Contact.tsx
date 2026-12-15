@@ -1,8 +1,8 @@
-import { CV, EMAIL, social } from '@/data/site';
+import { EMAIL, social } from '@/data/site';
 
 export default function Contact() {
   return (
-    <div id='contacto' className='contact'>
+    <footer id='contacto' className='contact'>
       <a className='contact-mail' href={`mailto:${EMAIL}`}>
         {EMAIL.split('@')[0]}
         <wbr />@{EMAIL.split('@')[1]}
@@ -13,10 +13,7 @@ export default function Contact() {
             {s.label}
           </a>
         ))}
-        <a className='link' href={encodeURI(CV)} download>
-          Descargar CV
-        </a>
       </div>
-    </div>
+    </footer>
   );
 }
