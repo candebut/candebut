@@ -31,7 +31,7 @@ export default function VimeoClip({ id, from, to, poster }: { id: string; from: 
       if (msg.event === 'playProgress' || msg.event === 'timeupdate') {
         const s = msg.data.seconds;
         if (s >= to || s < from - 2) send('setCurrentTime', from);
-        else setPlaying(true);
+        else if (s >= from) setPlaying(true);
       }
     };
     const onLoad = () => {

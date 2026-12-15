@@ -23,8 +23,8 @@ const tiles: {
   {
     marco: 'visceral',
     id: 'visceral',
-    // Teaser: mientras carga se ve el afiche
-    vimeo: { id: '1160207793', from: 26, to: 38, poster: '/img/visceral-sm.webp' },
+    // Teaser: mientras carga se ve el primer fotograma del fragmento
+    vimeo: { id: '1160207793', from: 26.3, to: 38, poster: '/img/visceral-clip.webp' },
   },
   { marco: 'chofer', id: 'el-chofer', clip: 'chofer' },
   { marco: 'los-rotos', id: 'los-rotos', img: '/img/los-rotos-sm.webp' },
