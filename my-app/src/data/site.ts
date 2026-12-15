@@ -51,7 +51,7 @@ export const featured: Project[] = [
   {
     id: 'los-rotos',
     title: 'Los Rotos',
-    credit: 'Serie. En desarrollo.',
+    credit: 'Serie. Creadora, guionista y directora. En desarrollo.',
     path: [
       'Ganador del concurso de Series del INCAA 2026',
       'Selección Conecta Fiction 2026',
