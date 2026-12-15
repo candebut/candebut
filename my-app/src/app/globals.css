@@ -25,7 +25,7 @@ html { background: var(--ink); scroll-behavior: smooth; -webkit-text-size-adjust
 body {
   background: var(--ink);
   color: var(--paper);
-  font: 400 1.0625rem/1.55 var(--font-text), system-ui, sans-serif;
+  font: 400 1rem/1.55 var(--font-text), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -34,10 +34,10 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 ul { list-style: none; padding: 0; }
 h1, h2, h3 {
-  font-family: var(--font-display), cursive;
+  font-family: var(--font-display), serif;
   font-weight: 400;
-  line-height: 1.15;
-  -webkit-text-stroke: 0.014em currentColor; /* engrosa apenas el trazo */
+  line-height: 1.05;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 p { text-wrap: pretty; }
@@ -74,9 +74,9 @@ p { text-wrap: pretty; }
   overflow: clip;
 }
 .collage-name { position: absolute; inset: 52% 0 auto; translate: 0 -50%; text-align: center; pointer-events: none; }
-.collage-name h1 { font-size: clamp(3.2rem, calc(var(--u) * 8.4), 10rem); line-height: 0.95; }
+.collage-name h1 { font-size: clamp(2.8rem, calc(var(--u) * 7.6), 9rem); line-height: 0.92; }
 .collage-name h1 span { display: block; }
-.collage-name p { margin-top: 0.7em; font-size: clamp(1.0625rem, 1.5vw, 1.5rem); line-height: 1.3; }
+.collage-name p { margin-top: 1em; font-size: clamp(1.0625rem, 1.5vw, 1.5rem); line-height: 1.3; }
 
 .tile {
   position: absolute;
@@ -153,14 +153,14 @@ p { text-wrap: pretty; }
 
 /* Secciones */
 main > section:not(.collage) { padding: clamp(80px, 11vw, 170px) var(--edge) 0; }
-h2 { font-size: clamp(3rem, 6.4vw, 6.4rem); margin-bottom: clamp(32px, 4.5vw, 72px); }
+h2 { font-size: clamp(2.5rem, 5.4vw, 5.4rem); margin-bottom: clamp(32px, 4.5vw, 72px); }
 
 .project { scroll-margin-top: 32px; }
 .project + .project { margin-top: clamp(72px, 10vw, 150px); }
 .project-media { overflow: hidden; background: #111; }
 .project-media img, .project-media video { width: 100%; height: 100%; object-fit: cover; }
-.project h3 { font-size: clamp(2.4rem, 3.8vw, 3.8rem); }
-.project h3 small { font: 400 1rem var(--font-text), sans-serif; -webkit-text-stroke: 0; margin-left: 0.4em; color: var(--dim); }
+.project h3 { font-size: clamp(2rem, 3vw, 3rem); }
+.project h3 small { font: 400 1rem var(--font-text), sans-serif; letter-spacing: 0; margin-left: 0.4em; color: var(--dim); }
 .credit { margin-top: 10px; color: var(--dim); max-width: 46ch; }
 .project-more { margin-top: 26px; }
 .project-more li { padding: 2px 0; }
@@ -193,7 +193,7 @@ h2 { font-size: clamp(3rem, 6.4vw, 6.4rem); margin-bottom: clamp(32px, 4.5vw, 72
 .about img { width: 100%; }
 .about p + p { margin-top: 1.1em; }
 .about p { max-width: 64ch; }
-.about h3 { font-size: 2.6rem; }
+.about h3 { font-size: 2.1rem; }
 .about .about-role { margin-bottom: 1.4em; color: var(--dim); }
 .about b { font-weight: 700; }
 
@@ -240,7 +240,7 @@ h2 { font-size: clamp(3rem, 6.4vw, 6.4rem); margin-bottom: clamp(32px, 4.5vw, 72
   .nav-menu a + a { --d: 0.2s; }
   .nav-menu button { --d: 0.3s; }
   .nav nav { display: grid; gap: 8px; justify-items: start; }
-  .nav nav a { white-space: normal; font: 400 3.1rem/1.2 var(--font-display), cursive; -webkit-text-stroke: 0.014em currentColor; }
+  .nav nav a { white-space: normal; font: 400 2.75rem/1.2 var(--font-display), serif; letter-spacing: -0.025em; }
   .nav .nav-clips { align-self: start; }
 
   /* Portada: todo el collage en una sola pantalla */
@@ -254,7 +254,7 @@ h2 { font-size: clamp(3rem, 6.4vw, 6.4rem); margin-bottom: clamp(32px, 4.5vw, 72
   }
   .tile { top: calc(var(--head) + var(--area) * var(--y) / 100); }
   .collage-name { inset: 67px 0 auto; translate: none; }
-  .collage-name h1 { font-size: min(12.2vw, 4.3rem); line-height: 1.1; white-space: nowrap; }
+  .collage-name h1 { font-size: min(10.6vw, 3.8rem); line-height: 1.1; white-space: nowrap; }
   .collage-name h1 span { display: inline; }
   .collage-name p { margin-top: 2px; }
   .tile-visceral { --x: 33; --y: 12.2; --w: 54; }

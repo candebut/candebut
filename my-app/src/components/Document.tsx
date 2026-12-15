@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from 'next';
-import { Great_Vibes, Nunito } from 'next/font/google';
+import { Arimo } from 'next/font/google';
+import localFont from 'next/font/local';
 import { EMAIL, SITE_URL, social, type Lang } from '@/data/site';
 import { ui } from '@/data/ui';
 import '@/app/globals.css';
 
-const display = Great_Vibes({ subsets: ['latin'], weight: '400', variable: '--font-display' });
-const text = Nunito({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-text' });
+// Redaction 50, de Google Fonts (licencia OFL)
+const display = localFont({
+  src: '../fonts/redaction-50.woff2',
+  weight: '400',
+  variable: '--font-display',
+  adjustFontFallback: 'Times New Roman',
+});
+const text = Arimo({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-text' });
 
 export const path = { es: '/', en: '/en' };
 
