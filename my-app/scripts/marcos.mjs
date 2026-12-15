@@ -9,7 +9,7 @@ const W = 900;
 
 /** tipo: s8 (Super 8) · s16 (16 mm) · papel (copia) · gastado (afiche) */
 const marcos = [
-  { name: 'visceral', tipo: 'papel', ratio: 1.414, seed: 3 },
+  { name: 'visceral', tipo: 'gastado', ratio: 1.414, doblez: [0.66, 0.34], seed: 3 },
   { name: 'chofer', tipo: 'gastado', ratio: 1.7, doblez: [0.5, 0.72], seed: 5 },
   { name: 'los-rotos', tipo: 'gastado', ratio: 1.778, doblez: [0.335, 0.52], seed: 8 },
   { name: 'el-mundo-nuevo', tipo: 's16', ratio: 1.778, src: 'public/img/el-mundo-nuevo.webp', seed: 2, velo: true },
