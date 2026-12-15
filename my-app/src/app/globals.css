@@ -203,10 +203,10 @@ h2 { font-size: clamp(3rem, 6.4vw, 6.4rem); margin-bottom: clamp(32px, 4.5vw, 72
   grid-template-columns: 2fr 10fr;
   gap: 4px var(--gap);
   align-items: baseline;
-  padding: 12px 0;
+  padding: 9px 0;
 }
-.press span { color: var(--dim); }
-.press b { font-weight: 400; font-size: clamp(1.25rem, 2.3vw, 2.2rem); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.press span { color: var(--dim); font-size: 0.9375rem; }
+.press b { font-weight: 400; font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
 .press a:hover b { color: var(--red); }
 
 /* Contacto */
@@ -273,7 +273,7 @@ h2 { font-size: clamp(3rem, 6.4vw, 6.4rem); margin-bottom: clamp(32px, 4.5vw, 72
   .project-left .project-media, .project-right .project-media { margin-inline: calc(var(--edge) * -1); }
   .project-wide .project-text { margin-top: 20px; }
   .project-wide .project-more { grid-area: auto; margin-top: 26px; }
-  .press a { grid-template-columns: 1fr; padding: 14px 0; }
+  .press a { grid-template-columns: 1fr; gap: 2px; padding: 11px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
