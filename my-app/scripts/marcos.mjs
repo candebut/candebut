@@ -1,14 +1,15 @@
 // Genera los marcos de película de la portada: node scripts/marcos.mjs
 // Cada marco es una imagen con una ventana transparente; el video va detrás.
 import sharp from 'sharp';
-import { writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const OUT = 'public/film/';
 const W = 900;
 
 /** tipo: s8 (Super 8) · s16 (16 mm) · papel (copia) · gastado (afiche) */
 const marcos = [
-  { name: 'visceral', tipo: 'gastado', ratio: 1.414, doblez: [0.66, 0.34], seed: 3 },
+  { name: 'visceral', tipo: 'papel', ratio: 1.414, seed: 3 },
   { name: 'chofer', tipo: 'gastado', ratio: 1.7, doblez: [0.5, 0.72], seed: 5 },
   { name: 'los-rotos', tipo: 'gastado', ratio: 1.778, doblez: [0.335, 0.52], seed: 8 },
   { name: 'el-mundo-nuevo', tipo: 's16', ratio: 1.778, src: 'public/img/el-mundo-nuevo.webp', seed: 2, velo: true },
@@ -94,10 +95,12 @@ ${m.velo ? '<rect width="100%" height="100%" fill="#4a3626" opacity=".2"/>' : ''
   const edge = svg(W, H, `<defs>${rough(m.seed + 40, m.tipo === 'papel' ? 5 : 9)}</defs><rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="3" fill="#fff" filter="url(#r)"/>`);
   const out = await sharp(cut).composite([{ input: wear }, { input: svg(W, H, over || '<g/>') }]).png().toBuffer();
   const full = await sharp(out).composite([{ input: edge, blend: 'dest-in' }]).png().toBuffer();
-  await sharp(full).resize(m.tipo === 'papel' ? 440 : 720).webp({ quality: 78, alphaQuality: 90 }).toFile(`${OUT}${m.name}.webp`);
+  await sharp(full).resize(m.name === 'rodaje-chofer' ? 440 : 720).webp({ quality: 78, alphaQuality: 90 }).toFile(`${OUT}${m.name}.webp`);
 
   const pct = (v, t) => +((v / t) * 100).toFixed(2);
   return [m.name, {
+    // Cambia con la imagen, para que el navegador no muestre una versión guardada
+    v: createHash('md5').update(readFileSync(`${OUT}${m.name}.webp`)).digest('hex').slice(0, 8),
     ratio: +(W / H).toFixed(4),
     inset: [pct(b.t, H), pct(b.r, W), pct(b.b, H), pct(b.l, W)].map((v) => `${v}%`).join(' '),
   }];

@@ -60,7 +60,7 @@ export default function Collage() {
               {tile.vimeo && <VimeoClip {...tile.vimeo} />}
               {tile.img && <img src={tile.img} alt='' fetchPriority={i === 0 ? 'high' : 'auto'} />}
             </span>
-            <img className='film' src={`/film/${tile.marco}.webp`} alt='' />
+            <img className='film' src={`/film/${tile.marco}.webp?v=${m.v}`} alt='' />
           </a>
         );
       })}
