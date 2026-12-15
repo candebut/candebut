@@ -184,6 +184,16 @@ export const press: { outlet: string; title: Text; href: string }[] = [
     href: 'https://www.lacapital.com.ar/zoom/una-guionista-rosarina-gano-un-premio-espana-un-corto-contra-el-abuso-sexual-n10068882.html',
   },
   {
+    outlet: 'INCAA',
+    title: { es: 'Los Rotos, ganador del concurso del INCAA de Microficción', en: 'Los Rotos wins the INCAA Microfiction competition' },
+    href: 'https://www.incaa.gob.ar/conoce-los-ganadores-del-concurso-microficcion-2026/',
+  },
+  {
+    outlet: 'Producción Audiovisual',
+    title: { es: 'El mundo nuevo, seleccionado para el Festival de Cine de Ibiza', en: 'El mundo nuevo selected for the Ibiza Film Festival' },
+    href: 'https://produccionaudiovisual.com/noticias/ibicine-selecciona-cinco-proyectos-primera-edicion-scriptlab/',
+  },
+  {
     outlet: 'Makma',
     title: { es: 'Roberto Álamo homenajea a su padre en El chófer', en: 'Roberto Álamo pays tribute to his father in El chófer' },
     href: 'https://www.makma.net/roberto-alamo-candela-buttigliero-el-chofer/',
