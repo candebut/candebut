@@ -45,20 +45,14 @@ p { text-wrap: pretty; }
 .link:hover { color: var(--red); }
 
 /* Navegación */
-.nav {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px var(--edge);
-}
+.nav { position: absolute; inset: 0 0 auto; z-index: 2; padding: 14px var(--edge); }
+.nav-menu { display: flex; justify-content: space-between; gap: 16px; }
+.nav-toggle { display: none; }
 .nav nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .nav a, .nav button { padding: 8px 0; text-underline-offset: 6px; white-space: nowrap; }
 .nav a:hover, .nav button:hover { color: var(--red); }
 .nav [aria-current] { text-decoration: underline; text-decoration-thickness: 1px; }
-.nav button { color: var(--dim); }
+.nav .nav-clips { color: var(--dim); }
 
 /* Collage del inicio */
 .collage {
@@ -200,25 +194,32 @@ h2 { font-size: clamp(1.75rem, 4.2vw, 4.2rem); margin-bottom: clamp(32px, 4.5vw,
 .player button { padding: 14px 0; text-decoration: underline; text-underline-offset: 5px; }
 
 @media (max-width: 760px) {
-  .nav nav { gap: 0 16px; }
-  .nav { flex-wrap: wrap; gap: 0; }
-  .nav button { width: 100%; text-align: left; padding-top: 0; }
+  .nav { padding: 10px 8px; }
+  .nav .nav-toggle { position: relative; z-index: 4; display: block; width: 48px; height: 48px; padding: 0; transition: transform 0.3s; }
+  .nav-toggle::before, .nav-toggle::after { content: ''; position: absolute; left: 11px; top: 23px; width: 26px; height: 1.5px; background: currentColor; }
+  .nav-toggle::after { transform: rotate(90deg); }
+  .nav[data-open] .nav-toggle { position: fixed; transform: rotate(45deg); }
+  .nav-menu { display: none; }
+  .nav[data-open] .nav-menu { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 72px var(--edge) 40px; background: var(--ink); overflow-y: auto; }
+  .nav[data-open] nav { display: grid; gap: 8px; justify-items: start; }
+  .nav[data-open] nav a { font: 500 2rem/1.2 var(--font-display), sans-serif; text-transform: uppercase; letter-spacing: -0.02em; }
+  .nav[data-open] .nav-clips { align-self: start; }
 
-  .collage { grid-template: none / repeat(6, 1fr); grid-auto-rows: auto; gap: 18px 10px; height: auto; min-height: 0; max-height: none; padding-top: 128px; align-items: end; }
-  .collage-name { grid-area: auto / 1 / auto / -1; text-align: left; margin-bottom: 14px; }
-  .collage-name h1 { font-size: 11.6vw; }
-  .tile { grid-area: auto / 1 / auto / 7; container-type: inline-size; display: block; }
-  .tile a { height: auto; overflow: visible; }
-  .tile .whole { width: 100%; aspect-ratio: auto; }
-  .tile img, .tile video { height: auto; }
-  /* Sin hover: el título queda debajo */
-  .tile .overlay { position: static; display: block; padding: 6px 0 0; background: none; opacity: 1; font-size: 0.875rem; }
-  .overlay b { font-size: 1em; font-weight: 500; }
-  .overlay span { display: none; }
-  .tile-e { grid-column: 1 / 4; }
-  .tile-f { grid-column: 4 / 7; }
-  .tile-g { grid-column: 2 / 7; }
-  .tile-h { display: none; }
+  /* Portada: todo el collage en una sola pantalla, piezas chicas y dispersas */
+  .collage { grid-template: auto repeat(24, minmax(0, 1fr)) / repeat(24, minmax(0, 1fr)); gap: 0; min-height: 560px; max-height: 900px; padding: 62px 16px 20px; }
+  .collage-name { grid-area: 1 / 1 / 2 / -1; margin-bottom: 22px; }
+  .collage-name h1 { font-size: min(7.1vw, 2.6rem); white-space: nowrap; }
+  .collage-name h1 span { display: inline; }
+  .collage-name p { margin-top: 8px; }
+  .tile .overlay { display: none; }
+  .tile-a { grid-area: 2 / 1 / 8 / 15; }
+  .tile-b { grid-area: 9 / 10 / 13 / 25; }
+  .tile-c { grid-area: 14 / 1 / 19 / 15; place-items: start; }
+  .tile-d { grid-area: 20 / 10 / 26 / 25; place-items: end; }
+  .tile-e { grid-area: 3 / 17 / 6 / 24; }
+  .tile-f { grid-area: 9 / 2 / 12 / 9; }
+  .tile-g { grid-area: 15 / 17 / 18 / 23; }
+  .tile-h { grid-area: 20 / 2 / 23 / 9; }
 
   .project-left, .project-right, .project-wide .project-text, .project-pair, .about { grid-template-columns: minmax(0, 1fr); }
   .project-right .project-media { order: 0; }

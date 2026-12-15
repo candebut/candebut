@@ -5,7 +5,7 @@ import Clip from './Clip';
 const all = [...featured, ...shorts, ...others];
 
 /**
- * En orden de relevancia (también es el orden en celular).
+ * En orden de relevancia.
  * `area` ubica cada pieza en la grilla: ver .tile-* en globals.css.
  * `whole` muestra la imagen entera, sin recortar el título del afiche.
  */
@@ -34,7 +34,11 @@ export default function Collage() {
         const p = all.find((x) => x.id === tile.id)!;
         return (
           <div key={tile.area} className={`tile tile-${tile.area}`}>
-            <a href={`#${tile.id}`} className={tile.whole ? 'whole' : undefined}>
+            <a
+              href={`#${tile.id}`}
+              className={tile.whole ? 'whole' : undefined}
+              aria-label={`${p.title}. ${p.credit}`}
+            >
               {tile.clip ? <Clip name={tile.clip} /> : <img src={tile.img} alt='' fetchPriority={tile.area === 'a' ? 'high' : 'auto'} />}
               <span className='overlay'>
                 <b>{p.title}</b>
