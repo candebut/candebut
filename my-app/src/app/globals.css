@@ -226,27 +226,41 @@ h2 { font-size: clamp(3rem, 6.4vw, 6.4rem); margin-bottom: clamp(32px, 4.5vw, 72
   .nav-toggle::before, .nav-toggle::after { content: ''; position: absolute; left: 11px; top: 23px; width: 26px; height: 1.5px; background: currentColor; }
   .nav-toggle::after { transform: rotate(90deg); }
   .nav[data-open] .nav-toggle { position: fixed; transform: rotate(45deg); }
-  .nav-menu { display: none; }
-  .nav[data-open] .nav-menu { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 72px var(--edge) 40px; background: var(--ink); overflow-y: auto; }
-  .nav[data-open] nav { display: grid; gap: 8px; justify-items: start; }
-  .nav[data-open] nav a { white-space: normal; font: 400 3.1rem/1.2 var(--font-display), cursive; -webkit-text-stroke: 0.014em currentColor; }
-  .nav[data-open] .nav-clips { align-self: start; }
+  /* El menú entra con un fundido y los enlaces suben de a uno */
+  .nav-menu { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 72px var(--edge) 40px; background: var(--ink); overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity 0.4s ease, visibility 0s 0.4s; }
+  .nav-menu :is(a, button) { opacity: 0; translate: 0 28px; transition: opacity 0.3s ease, translate 0.3s ease, color 0.2s; }
+  .nav[data-open] .nav-menu { visibility: visible; opacity: 1; transition-delay: 0s; }
+  .nav[data-open] .nav-menu :is(a, button) { opacity: 1; translate: 0; transition: opacity 0.5s ease var(--d), translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d), color 0.2s; }
+  .nav-menu a { --d: 0.12s; }
+  .nav-menu a + a { --d: 0.2s; }
+  .nav-menu button { --d: 0.3s; }
+  .nav nav { display: grid; gap: 8px; justify-items: start; }
+  .nav nav a { white-space: normal; font: 400 3.1rem/1.2 var(--font-display), cursive; -webkit-text-stroke: 0.014em currentColor; }
+  .nav .nav-clips { align-self: start; }
 
   /* Portada: todo el collage en una sola pantalla */
-  .collage { --u: min(1cqw, 0.5cqh); min-height: 560px; max-height: 900px; }
+  /* --head es el alto del nombre; las piezas se reparten en lo que queda debajo */
+  .collage {
+    --head: calc(67px + min(13.5vw, 4.8rem) + 44px);
+    --area: calc(100cqh - var(--head) - 14px);
+    --u: min(1cqw, var(--area) * 0.006);
+    min-height: 560px;
+    max-height: 900px;
+  }
+  .tile { top: calc(var(--head) + var(--area) * var(--y) / 100); }
   .collage-name { inset: 67px 0 auto; translate: none; }
   .collage-name h1 { font-size: min(12.2vw, 4.3rem); line-height: 1.1; white-space: nowrap; }
   .collage-name h1 span { display: inline; }
   .collage-name p { margin-top: 2px; }
-  .tile-visceral { --x: 33; --y: 29; --w: 54; }
-  .tile-chofer { --x: 71; --y: 51; --w: 51; }
-  .tile-los-rotos { --x: 28; --y: 77; --w: 46; }
+  .tile-visceral { --x: 33; --y: 12.2; --w: 54; }
+  .tile-chofer { --x: 71; --y: 41; --w: 51; }
+  .tile-los-rotos { --x: 28; --y: 74; --w: 46; }
   .tile-el-mundo-nuevo { --x: 74; --y: 89.5; --w: 43; }
-  .tile-infinito { --x: 21; --y: 47; --w: 32; }
-  .tile-cuerpo { --x: 23; --y: 63.5; --w: 34; }
-  .tile-mirada { --x: 82; --y: 37; --w: 22; }
-  .tile-infinito-puerta { --x: 80; --y: 23.5; --w: 31; }
-  .tile-rodaje-chofer { --x: 76; --y: 69; --w: 26; }
+  .tile-infinito { --x: 21; --y: 35.5; --w: 32; }
+  .tile-cuerpo { --x: 23; --y: 56; --w: 34; }
+  .tile-mirada { --x: 82; --y: 24; --w: 22; }
+  .tile-infinito-puerta { --x: 80; --y: 7.5; --w: 31; }
+  .tile-rodaje-chofer { --x: 76; --y: 63.5; --w: 26; }
 
   .project-left, .project-right, .project-wide .project-text, .project-pair, .about { grid-template-columns: minmax(0, 1fr); }
   .project-right .project-media { order: 0; }
