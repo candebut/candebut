@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { Arimo } from 'next/font/google';
 import localFont from 'next/font/local';
 import { EMAIL, SITE_URL, social, type Lang } from '@/data/site';
 import { ui } from '@/data/ui';
@@ -12,7 +11,15 @@ const display = localFont({
   variable: '--font-display',
   adjustFontFallback: 'Times New Roman',
 });
-const text = Arimo({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-text' });
+// BJCree, de Google Fonts (licencia OFL)
+const text = localFont({
+  src: [
+    { path: '../fonts/bjcree-400.woff2', weight: '400' },
+    { path: '../fonts/bjcree-700.woff2', weight: '700' },
+  ],
+  variable: '--font-text',
+  adjustFontFallback: 'Times New Roman',
+});
 
 export const path = { es: '/', en: '/en' };
 

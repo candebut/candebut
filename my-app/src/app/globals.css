@@ -19,13 +19,16 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* BJCree trae un espacio muy ancho entre palabras */
+* { word-spacing: -0.28em; }
+:is(h1, h2, h3), :is(h1, h2, h3) span { word-spacing: normal; }
 * { margin: 0; }
 
 html { background: var(--ink); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   background: var(--ink);
   color: var(--paper);
-  font: 400 1rem/1.55 var(--font-text), system-ui, sans-serif;
+  font: 400 1rem/1.55 var(--font-text), serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -160,7 +163,7 @@ h2 { font-size: clamp(2.5rem, 5.4vw, 5.4rem); margin-bottom: clamp(32px, 4.5vw, 
 .project-media { overflow: hidden; background: #111; }
 .project-media img, .project-media video { width: 100%; height: 100%; object-fit: cover; }
 .project h3 { font-size: clamp(2rem, 3vw, 3rem); }
-.project h3 small { font: 400 1rem var(--font-text), sans-serif; letter-spacing: 0; margin-left: 0.4em; color: var(--dim); }
+.project h3 small { font: 400 1rem var(--font-text), serif; letter-spacing: 0; margin-left: 0.4em; color: var(--dim); }
 .credit { margin-top: 10px; color: var(--dim); max-width: 46ch; }
 .project-more { margin-top: 26px; }
 .project-more li { padding: 2px 0; }
@@ -240,7 +243,7 @@ h2 { font-size: clamp(2.5rem, 5.4vw, 5.4rem); margin-bottom: clamp(32px, 4.5vw, 
   .nav-menu a + a { --d: 0.2s; }
   .nav-menu button { --d: 0.3s; }
   .nav nav { display: grid; gap: 8px; justify-items: start; }
-  .nav nav a { white-space: normal; font: 400 2.75rem/1.2 var(--font-display), serif; letter-spacing: -0.025em; }
+  .nav nav a { white-space: normal; font: 400 2.75rem/1.2 var(--font-display), serif; letter-spacing: -0.025em; word-spacing: normal; }
   .nav .nav-clips { align-self: start; }
 
   /* Portada: todo el collage en una sola pantalla */
