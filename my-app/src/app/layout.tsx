@@ -8,7 +8,7 @@ const text = Nunito({ subsets: ['latin'], style: ['normal', 'italic'], variable:
 
 const title = 'Candela Buttigliero, directora y guionista';
 const description =
-  'Directora y guionista argentina en Barcelona. Creadora de Visceral, ganadora de INCAA 2024 e Ibermedia 2025, y de El chófer, estrenado en San Sebastián.';
+  'Directora y guionista argentina en Barcelona. Creadora de Visceral, ganadora de INCAA 2025 e Ibermedia 2025, y de El chófer, estrenado en San Sebastián.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

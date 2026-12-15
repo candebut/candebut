@@ -30,9 +30,9 @@ export const featured: Project[] = [
   {
     id: 'visceral',
     title: 'Visceral',
-    credit: 'Serie de ficción. Creadora y guionista. En postproducción.',
+    credit: 'Serie de ficción. Creadora, guionista y directora. En postproducción.',
     path: [
-      'Ganadora del concurso de Series Cortas del INCAA 2024 e Ibermedia 2025',
+      'Ganadora del concurso de Series Cortas del INCAA 2025 e Ibermedia 2025',
     ],
     media: { kind: 'img', src: '/img/visceral.webp', ratio: '16 / 9' },
     alt: 'Afiche de Visceral: seis jóvenes acostados miran a cámara',
@@ -54,7 +54,7 @@ export const featured: Project[] = [
   {
     id: 'los-rotos',
     title: 'Los Rotos',
-    credit: 'Serie. Creadora, guionista y directora. En desarrollo.',
+    credit: 'Serie. Creadora, guionista y directora. En preproducción.',
     path: [
       'Ganador del concurso de Series del INCAA 2026',
       'Selección Conecta Fiction 2026',
