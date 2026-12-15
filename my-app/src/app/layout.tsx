@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { Montserrat, Nunito } from 'next/font/google';
+import { Great_Vibes, Nunito } from 'next/font/google';
 import { EMAIL, SITE_URL, social } from '@/data/site';
 import './globals.css';
 
-const display = Montserrat({ subsets: ['latin'], variable: '--font-display' });
+const display = Great_Vibes({ subsets: ['latin'], weight: '400', variable: '--font-display' });
 const text = Nunito({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-text' });
 
 const title = 'Candela Buttigliero, directora y guionista';
