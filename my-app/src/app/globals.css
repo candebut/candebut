@@ -246,29 +246,30 @@ h2 { font-size: clamp(2.5rem, 5.4vw, 5.4rem); margin-bottom: clamp(32px, 4.5vw, 
   .nav nav a { white-space: normal; font: 400 2.75rem/1.2 var(--font-display), serif; letter-spacing: -0.025em; word-spacing: normal; }
   .nav .nav-clips { align-self: start; }
 
-  /* Portada: todo el collage en una sola pantalla */
-  /* --head es el alto del nombre; las piezas se reparten en lo que queda debajo */
+  /* Portada: el nombre en el medio y las piezas repartidas arriba y abajo */
+  /* --half es medio bloque del nombre; --zone, el alto libre de cada lado */
   .collage {
-    --head: calc(67px + min(13.5vw, 4.8rem) + 44px);
-    --area: calc(100cqh - var(--head) - 14px);
-    --u: min(1cqw, var(--area) * 0.006);
+    --name: min(14.5vw, 5rem);
+    --half: calc(var(--name) * 0.95 + 30px);
+    --zone: calc(50cqh - var(--half));
+    --u: min(1cqw, var(--zone) / 78);
     min-height: 560px;
     max-height: 900px;
   }
-  .tile { top: calc(var(--head) + var(--area) * var(--y) / 100); }
-  .collage-name { inset: 67px 0 auto; translate: none; }
-  .collage-name h1 { font-size: min(10.6vw, 3.8rem); line-height: 1.1; white-space: nowrap; }
-  .collage-name h1 span { display: inline; }
-  .collage-name p { margin-top: 2px; }
-  .tile-visceral { --x: 33; --y: 12.2; --w: 54; }
-  .tile-chofer { --x: 71; --y: 41; --w: 51; }
-  .tile-los-rotos { --x: 28; --y: 74; --w: 46; }
-  .tile-el-mundo-nuevo { --x: 74; --y: 89.5; --w: 43; }
-  .tile-infinito { --x: 21; --y: 35.5; --w: 32; }
-  .tile-cuerpo { --x: 23; --y: 56; --w: 34; }
-  .tile-mirada { --x: 82; --y: 24; --w: 22; }
-  .tile-infinito-puerta { --x: 80; --y: 7.5; --w: 31; }
-  .tile-rodaje-chofer { --x: 76; --y: 63.5; --w: 26; }
+  .collage-name { inset: 50% 0 auto; }
+  .collage-name h1 { font-size: var(--name); }
+  .collage-name p { margin-top: 0.7em; }
+  .tile { top: calc(var(--from, 0px) + var(--zone) * var(--y) / 100); }
+  .tile-cuerpo { --x: 36; --y: 17; --w: 28; }
+  .tile-chofer { --x: 75; --y: 24; --w: 44; }
+  .tile-visceral { --x: 27; --y: 64; --w: 46; }
+  .tile-infinito { --x: 76; --y: 70; --w: 30; }
+  .tile:is(.tile-rodaje-chofer, .tile-el-mundo-nuevo, .tile-los-rotos, .tile-infinito-puerta, .tile-mirada) { --from: calc(50cqh + var(--half)); }
+  .tile-rodaje-chofer { --x: 24; --y: 19; --w: 22; }
+  .tile-el-mundo-nuevo { --x: 74; --y: 26; --w: 42; }
+  .tile-los-rotos { --x: 27; --y: 55; --w: 46; }
+  .tile-infinito-puerta { --x: 77; --y: 63; --w: 30; }
+  .tile-mirada { --x: 46; --y: 87; --w: 22; }
 
   .project-left, .project-right, .project-wide .project-text, .project-pair, .about { grid-template-columns: minmax(0, 1fr); }
   .project-right .project-media { order: 0; }
