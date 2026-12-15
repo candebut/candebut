@@ -19,8 +19,6 @@ export type Project = {
   /** Premios y selecciones. */
   path?: string[];
   links?: { label: string; href: string }[];
-  /** Video completo, con sonido. Local (/video/...) */
-  video?: string;
   media?: Media;
   alt?: string;
 };
@@ -46,8 +44,10 @@ export const featured: Project[] = [
       'Estrenado en el Festival Internacional de Cine de San Sebastián 2023',
       'Participación en BCN Film Festival 2024',
     ],
-    links: [{ label: 'Ver en Filmin', href: 'https://www.filmin.es/corto/el-chofer' }],
-    video: '/video/chofer.mp4',
+    links: [
+      { label: 'Ver', href: 'https://youtu.be/aEe4CSsll68' },
+      { label: 'Ver en Filmin', href: 'https://www.filmin.es/corto/el-chofer' },
+    ],
     media: { kind: 'clip', src: 'chofer', ratio: '1920 / 812' },
     alt: 'Un hombre de traje al volante, de noche',
   },

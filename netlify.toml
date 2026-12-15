@@ -15,11 +15,6 @@
   for = "/clips/*"
   [headers.values]
     Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
-[[headers]]
-  for = "/video/*"
-  [headers.values]
-    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
-
 # Activar SOLO cuando candebut.com ya funcione con HTTPS: lleva el dominio viejo al nuevo.
 # [[redirects]]
 #   from = "https://candelabuttigliero.com/*"

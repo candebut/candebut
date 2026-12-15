@@ -7,6 +7,17 @@
   --gap: clamp(16px, 3vw, 48px);
 }
 
+/* La web sigue el tema del dispositivo: negro en oscuro, blanco en claro */
+@media (prefers-color-scheme: light) {
+  :root {
+    --ink: #fff;
+    --paper: #141312;
+    --dim: #6b6866;
+    --red: #d9230f;
+  }
+  .tile-rodaje-chofer { filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.35)); }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 
@@ -203,12 +214,6 @@ h2 { font-size: clamp(3rem, 6.4vw, 6.4rem); margin-bottom: clamp(32px, 4.5vw, 72
 .contact-mail { display: block; font-size: clamp(1.9rem, 5.5vw, 6rem); line-height: 1; letter-spacing: -0.03em; transition: color 0.2s; }
 .contact-mail:hover { color: var(--red); }
 .contact div { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 40px; }
-
-/* Reproductor */
-.player { margin: auto; padding: 0; border: 0; background: none; color: var(--paper); width: min(94vw, 160svh); max-width: none; max-height: none; }
-.player::backdrop { background: rgb(0 0 0 / 0.93); }
-.player video { width: 100%; max-height: 84svh; background: #000; }
-.player button { padding: 14px 0; text-decoration: underline; text-underline-offset: 5px; }
 
 /* Tablet vertical: piezas más grandes */
 @media (min-width: 761px) and (orientation: portrait) {

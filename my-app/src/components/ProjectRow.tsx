@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { type Project } from '@/data/site';
 import Clip from './Clip';
-import Player from './Player';
 
 export default function ProjectRow({
   project: p,
@@ -27,7 +26,7 @@ export default function ProjectRow({
           {p.year && <small> {p.year}</small>}
         </h3>
         <p className='credit'>{p.credit}</p>
-        {(p.path || p.video || p.links) && (
+        {(p.path || p.links) && (
           <div className='project-more'>
             {p.path && (
               <ul>
@@ -36,10 +35,9 @@ export default function ProjectRow({
                 ))}
               </ul>
             )}
-            {(p.video || p.links) && (
+            {p.links && (
               <div className='actions'>
-                {p.video && <Player src={p.video} title={p.title} />}
-                {p.links?.map((l) => (
+                {p.links.map((l) => (
                   <a key={l.href} className='link' href={l.href} target='_blank' rel='noreferrer'>
                     {l.label}
                   </a>
