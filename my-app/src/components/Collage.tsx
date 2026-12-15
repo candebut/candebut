@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties } from 'react';
-import { featured, others, shorts } from '@/data/site';
+import { featured, others, shorts, type Lang } from '@/data/site';
+import { ui } from '@/data/ui';
 import marcos from '@/data/marcos.json';
 import Clip from './Clip';
 import VimeoClip from './VimeoClip';
@@ -19,7 +20,12 @@ const tiles: {
   img?: string;
   vimeo?: { id: string; from: number; to: number; poster: string };
 }[] = [
-  { marco: 'visceral', id: 'visceral', img: '/img/visceral-sm.webp' },
+  {
+    marco: 'visceral',
+    id: 'visceral',
+    // Teaser: mientras carga se ve el afiche
+    vimeo: { id: '1160207793', from: 26, to: 38, poster: '/img/visceral-sm.webp' },
+  },
   { marco: 'chofer', id: 'el-chofer', clip: 'chofer' },
   { marco: 'los-rotos', id: 'los-rotos', img: '/img/los-rotos-sm.webp' },
   { marco: 'el-mundo-nuevo', id: 'el-mundo-nuevo', img: '/img/el-mundo-nuevo-sm.webp' },
@@ -34,14 +40,14 @@ const tiles: {
   { marco: 'rodaje-chofer', id: 'el-chofer', img: '/img/rodaje-chofer-1-sm.webp' },
 ];
 
-export default function Collage() {
+export default function Collage({ lang }: { lang: Lang }) {
   return (
     <section className='collage'>
       <div className='collage-name'>
         <h1>
           Candela <span>Buttigliero</span>
         </h1>
-        <p>directora y guionista</p>
+        <p>{ui[lang].role}</p>
       </div>
 
       {tiles.map((tile, i) => {
@@ -52,7 +58,7 @@ export default function Collage() {
             key={tile.marco}
             href={`#${tile.id}`}
             className={`tile tile-${tile.marco}`}
-            aria-label={`${p.title}. ${p.credit}`}
+            aria-label={`${p.title}. ${p.credit[lang]}`}
             style={{ aspectRatio: m.ratio, '--i': i } as CSSProperties}
           >
             <span className='shot' style={{ inset: m.inset }}>

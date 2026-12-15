@@ -6,6 +6,10 @@ export const SITE_URL =
   (process.env.NETLIFY && process.env.URL) || 'https://candebut.com';
 export const EMAIL = 'candelabuttigliero@gmail.com';
 
+export type Lang = 'es' | 'en';
+/** Todo texto visible va en los dos idiomas. */
+export type Text = Record<Lang, string>;
+
 export type Media =
   | { kind: 'clip'; src: string; ratio: string }
   | { kind: 'img'; src: string; ratio: string };
@@ -15,12 +19,12 @@ export type Project = {
   title: string;
   year?: string;
   /** Tipo de proyecto, rol y estado. */
-  credit: string;
+  credit: Text;
   /** Premios y selecciones. */
-  path?: string[];
-  links?: { label: string; href: string }[];
+  path?: Text[];
+  links?: { label: Text; href: string }[];
   media?: Media;
-  alt?: string;
+  alt?: Text;
 };
 
 /** En orden de relevancia: así aparecen en la portada y en la página. */
@@ -28,50 +32,50 @@ export const featured: Project[] = [
   {
     id: 'visceral',
     title: 'Visceral',
-    credit: 'Serie de ficción. Creadora, guionista y directora. En postproducción.',
+    credit: { es: 'Serie de ficción. Creadora, guionista y directora. En postproducción.', en: 'Scripted series. Creator, writer and director. In post-production.' },
     path: [
-      'Ganadora del concurso de Series Cortas del INCAA 2025 e Ibermedia 2025',
+      { es: 'Ganadora del concurso de Series Cortas del INCAA 2025 e Ibermedia 2025', en: 'Winner of the INCAA Short Series competition 2025 and Ibermedia 2025' },
     ],
     media: { kind: 'img', src: '/img/visceral.webp', ratio: '16 / 9' },
-    alt: 'Afiche de Visceral: seis jóvenes acostados miran a cámara',
+    alt: { es: 'Afiche de Visceral: seis jóvenes acostados miran a cámara', en: 'Visceral poster: six young people lying down look at the camera' },
   },
   {
     id: 'el-chofer',
     title: 'El chófer',
     year: '2023',
-    credit: 'Cortometraje. Guionista y directora.',
+    credit: { es: 'Cortometraje. Guionista y directora.', en: 'Short film. Writer and director.' },
     path: [
-      'Estrenado en el Festival Internacional de Cine de San Sebastián 2023',
-      'Participación en BCN Film Festival 2024',
+      { es: 'Estrenado en el Festival Internacional de Cine de San Sebastián 2023', en: 'Premiered at the San Sebastián International Film Festival 2023' },
+      { es: 'Participación en BCN Film Festival 2024', en: 'Screened at BCN Film Festival 2024' },
     ],
     links: [
-      { label: 'Ver', href: 'https://youtu.be/aEe4CSsll68' },
-      { label: 'Ver en Filmin', href: 'https://www.filmin.es/corto/el-chofer' },
+      { label: { es: 'Ver', en: 'Watch' }, href: 'https://youtu.be/aEe4CSsll68' },
+      { label: { es: 'Ver en Filmin', en: 'Watch on Filmin' }, href: 'https://www.filmin.es/corto/el-chofer' },
     ],
     media: { kind: 'clip', src: 'chofer', ratio: '1920 / 812' },
-    alt: 'Un hombre de traje al volante, de noche',
+    alt: { es: 'Un hombre de traje al volante, de noche', en: 'A man in a suit at the wheel, at night' },
   },
   {
     id: 'los-rotos',
     title: 'Los Rotos',
-    credit: 'Serie. Creadora, guionista y directora. En preproducción.',
+    credit: { es: 'Serie. Creadora, guionista y directora. En preproducción.', en: 'Series. Creator, writer and director. In pre-production.' },
     path: [
-      'Ganador del concurso de Series del INCAA 2026',
-      'Selección Conecta Fiction 2026',
-      'Ganador de Impulso BA 2026',
+      { es: 'Ganador del concurso de Series del INCAA 2026', en: 'Winner of the INCAA Series competition 2026' },
+      { es: 'Selección Conecta Fiction 2026', en: 'Conecta Fiction 2026 selection' },
+      { es: 'Ganador de Impulso BA 2026', en: 'Winner of Impulso BA 2026' },
     ],
     media: { kind: 'img', src: '/img/los-rotos.webp', ratio: '16 / 9' },
-    alt: 'Afiche de Los Rotos: una cara armada con recortes de fotos distintas',
+    alt: { es: 'Afiche de Los Rotos: una cara armada con recortes de fotos distintas', en: 'Los Rotos poster: a face pieced together from different photo cut-outs' },
   },
   {
     id: 'el-mundo-nuevo',
     title: 'El mundo nuevo',
-    credit: 'Largometraje. Creadora y guionista. En desarrollo.',
+    credit: { es: 'Largometraje. Creadora y guionista. En desarrollo.', en: 'Feature film. Creator and writer. In development.' },
     path: [
-      'Seleccionado en el laboratorio Ibicine del Festival Internacional de Cine de Ibiza',
+      { es: 'Seleccionado en el laboratorio Ibicine del Festival Internacional de Cine de Ibiza', en: 'Selected for the Ibicine lab at the Ibiza International Film Festival' },
     ],
     media: { kind: 'img', src: '/img/el-mundo-nuevo.webp', ratio: '16 / 9' },
-    alt: 'Afiche de El mundo nuevo: una generación rota, un discurso que promete arreglarla',
+    alt: { es: 'Afiche de El mundo nuevo: una generación rota, un discurso que promete arreglarla', en: 'El mundo nuevo poster: a broken generation, a speech that promises to fix it' },
   },
 ];
 
@@ -80,24 +84,24 @@ export const shorts: Project[] = [
     id: 'infinito',
     title: 'Infinito',
     year: '2023',
-    credit: 'Cortometraje. Guionista.',
+    credit: { es: 'Cortometraje. Guionista.', en: 'Short film. Writer.' },
     media: { kind: 'clip', src: 'infinito', ratio: '3840 / 2060' },
-    alt: 'Una mujer sola en el pasillo inundado de un hospital abandonado',
+    alt: { es: 'Una mujer sola en el pasillo inundado de un hospital abandonado', en: 'A woman alone in the flooded corridor of an abandoned hospital' },
   },
   {
     id: 'al-desnudo',
     title: 'Al desnudo',
     year: '2023',
-    credit: 'Cortometraje. Guionista.',
+    credit: { es: 'Cortometraje. Guionista.', en: 'Short film. Writer.' },
     media: { kind: 'clip', src: 'desnudo', ratio: '3840 / 1620' },
-    alt: 'Una mujer fuma frente a una cortina roja',
+    alt: { es: 'Una mujer fuma frente a una cortina roja', en: 'A woman smokes in front of a red curtain' },
   },
   {
     id: 'la-obra-de-las-mascaras',
     title: 'La obra de las máscaras',
-    credit: 'Cortometraje. Guionista.',
+    credit: { es: 'Cortometraje. Guionista.', en: 'Short film. Writer.' },
     media: { kind: 'clip', src: 'mascaras', ratio: '3840 / 1620' },
-    alt: 'Un actor maquillado de mimo mira a cámara',
+    alt: { es: 'Un actor maquillado de mimo mira a cámara', en: 'An actor in mime make-up looks at the camera' },
   },
 ];
 
@@ -105,64 +109,64 @@ export const others: Project[] = [
   {
     id: 'el-cuerpo-sabe',
     title: 'El cuerpo sabe',
-    credit: 'Corto documental. Creadora y directora.',
+    credit: { es: 'Corto documental. Creadora y directora.', en: 'Short documentary. Creator and director.' },
     links: [
-      { label: 'Ver en Vimeo', href: 'https://vimeo.com/847791844' },
+      { label: { es: 'Ver en Vimeo', en: 'Watch on Vimeo' }, href: 'https://vimeo.com/847791844' },
     ],
     media: { kind: 'clip', src: 'cuerpo', ratio: '3300 / 1560' },
-    alt: 'Primer plano de una cara a medio maquillar',
+    alt: { es: 'Primer plano de una cara a medio maquillar', en: 'Close-up of a half made-up face' },
   },
   {
     id: 'tu-mirada',
     title: 'Tu mirada',
-    credit: 'Videoclip para Eterna Inocencia. Creadora y guionista.',
+    credit: { es: 'Videoclip para Eterna Inocencia. Creadora y guionista.', en: 'Music video for Eterna Inocencia. Creator and writer.' },
     links: [
-      { label: 'Ver en YouTube', href: 'https://www.youtube.com/watch?v=b7urKz7m0Uk' },
+      { label: { es: 'Ver en YouTube', en: 'Watch on YouTube' }, href: 'https://www.youtube.com/watch?v=b7urKz7m0Uk' },
     ],
     media: { kind: 'clip', src: 'mirada', ratio: '4 / 3' },
-    alt: 'Un grupo de chicos se pasa latas de aerosol frente a una pared',
+    alt: { es: 'Un grupo de chicos se pasa latas de aerosol frente a una pared', en: 'A group of kids pass spray cans around in front of a wall' },
   },
 ];
 
-export const press = [
+export const press: { outlet: string; title: Text; href: string }[] = [
   {
     outlet: 'Marie Claire',
-    title: 'Los hombres escapan del dolor convirtiéndolo en enojo',
+    title: { es: 'Los hombres escapan del dolor convirtiéndolo en enojo', en: 'Men escape pain by turning it into anger' },
     href: '/img/planeta-mujer.webp',
   },
   {
     outlet: 'El Español',
-    title: 'La violencia machista está muy aceptada en ciertos entornos sociales',
+    title: { es: 'La violencia machista está muy aceptada en ciertos entornos sociales', en: 'Violence against women is widely accepted in certain social circles' },
     href: 'https://www.elespanol.com/el-cultural/cine/20231002/candela-buttigliero-guionista-violencia-machista-aceptada-ciertos-entornos-sociales/798170535_0.html',
   },
   {
     outlet: 'La Capital',
-    title: 'Una guionista rosarina ganó un premio en España por un corto contra el abuso sexual',
+    title: { es: 'Una guionista rosarina ganó un premio en España por un corto contra el abuso sexual', en: 'A screenwriter from Rosario wins an award in Spain for a short film against sexual abuse' },
     href: 'https://www.lacapital.com.ar/zoom/una-guionista-rosarina-gano-un-premio-espana-un-corto-contra-el-abuso-sexual-n10068882.html',
   },
   {
     outlet: 'Makma',
-    title: 'Roberto Álamo homenajea a su padre en El chófer',
+    title: { es: 'Roberto Álamo homenajea a su padre en El chófer', en: 'Roberto Álamo pays tribute to his father in El chófer' },
     href: 'https://www.makma.net/roberto-alamo-candela-buttigliero-el-chofer/',
   },
   {
     outlet: 'Cinemanía',
-    title: 'El chófer acelera en el Festival de San Sebastián',
+    title: { es: 'El chófer acelera en el Festival de San Sebastián', en: 'El chófer speeds through the San Sebastián Festival' },
     href: 'https://www.20minutos.es/cinemania/noticias/chofer-audi-future-stories-buenas-sensaciones-san-sebastian-5178078/',
   },
   {
     outlet: '35 milímetros',
-    title: 'El chófer gana el III Certamen Audi Future Stories',
+    title: { es: 'El chófer gana el III Certamen Audi Future Stories', en: 'El chófer wins the 3rd Audi Future Stories competition' },
     href: 'https://35milimetros.es/el-chofer-candela-buttigliero-audi-future-stories/',
   },
   {
     outlet: 'Onda Cero',
-    title: 'Entrevista a la ganadora de Audi Future Stories',
+    title: { es: 'Entrevista a la ganadora de Audi Future Stories', en: 'Interview with the winner of Audi Future Stories' },
     href: 'https://www.youtube.com/watch?v=3FqIe2KhPWM',
   },
   {
     outlet: 'AI Echoes, Spotify',
-    title: 'Writing, filmmaking and coding with Candela Buttigliero',
+    title: { es: 'Writing, filmmaking and coding with Candela Buttigliero', en: 'Writing, filmmaking and coding with Candela Buttigliero' },
     href: 'https://open.spotify.com/episode/1hGRgjRUsMk5jzfyQPOvIa',
   },
 ];

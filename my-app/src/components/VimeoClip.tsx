@@ -64,7 +64,7 @@ export default function VimeoClip({ id, from, to, poster }: { id: string; from: 
           ref={frame}
           src={`${ORIGIN}/video/${id}?background=1&dnt=1#t=${from}s`}
           allow='autoplay'
-          title='Fragmento en video'
+          title='Vimeo'
           tabIndex={-1}
           aria-hidden
         />
